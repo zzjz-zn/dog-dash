@@ -13,6 +13,9 @@ PID="$DIR/full.pid"
 FBINK="/mnt/us/libkh/bin/fbink"
 INTERVAL=120
 SELF="/mnt/us/documents/狗狗看板-全屏模式.sh"
+LOG="$DIR/full.log"
+
+log() { echo "[$(date +%H:%M:%S)] $*" >> "$LOG" 2>/dev/null; }
 FDIR="/usr/java/lib/fonts"
 CLOCK_FONT="$FDIR/Bookerly-Bold.ttf"
 [ -f "$CLOCK_FONT" ] || CLOCK_FONT="$FDIR/Amazon-Ember-Bold.ttf"
@@ -88,16 +91,24 @@ kill_all() {
 
 if [ "$FULL_LOOP" = "1" ]; then
     mkdir -p "$DIR"
+    log "worker start pid=$$"
     echo $$ > "$PID"
     lipc-set-prop com.lab126.powerd preventScreenSaver 1 >/dev/null 2>&1
 
-    fetch
-    paint
+    if fetch; then log "fetch ok"; else log "fetch FAIL"; fi
+    if paint; then log "paint ok"; else log "paint FAIL"; fi
     stamp
+    log "first paint done"
 
     while [ -f "$PID" ]; do
         sleep "$INTERVAL"
-        if fetch; then paint; stamp; fi
+        if fetch; then
+            log "refetch ok"
+            paint
+            stamp
+        else
+            log "refetch FAIL"
+        fi
     done
 
     lipc-set-prop com.lab126.powerd preventScreenSaver 0 >/dev/null 2>&1
@@ -105,8 +116,12 @@ if [ "$FULL_LOOP" = "1" ]; then
 fi
 
 mkdir -p "$DIR"
-kill_all          # 关键：先杀掉所有旧实例，否则新旧间隔会打架
+log "=== launcher start ==="
+kill_all
+log "kill_all done"
 sleep 1
-FULL_LOOP=1 nohup sh "$SELF" >/dev/null 2>&1 &
-sleep 1
+FULL_LOOP=1 nohup sh "$SELF" >>"$LOG" 2>&1 &
+log "spawned worker"
+sleep 2
+log "launcher exit"
 echo "全屏模式已启动：每 $((INTERVAL/60)) 分钟重绘一次"
