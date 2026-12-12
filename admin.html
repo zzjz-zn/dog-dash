@@ -102,7 +102,7 @@ function putData(data, sha, msg, cb) {
     branch: "main"
   }, function (st) {
     if (st === 200 || st === 201) { if (cb) cb(); load(); }
-    else say("保存失败 " + st);
+    else say("保存失败 " + st + "（" + (st === 409 ? "冲突，请再点一次" : st === 404 ? "token 无权限" : st === 401 ? "token 失效" : "见 GitHub 状态码") + "）");
   });
 }
 
@@ -214,13 +214,13 @@ function render(data) {
 
     var acts = el("div", "acts");
     if (curTab === "todo") {
-      acts.appendChild(btn("完成", function () { setStatus(data, it.id, "done"); }, true));
-      acts.appendChild(btn("改", function () { editItem(data, it); }));
-      acts.appendChild(btn("删", function () { delItem(data, it); }));
+      acts.appendChild(btn("完成", function () { setStatus(it.id, "done"); }, true));
+      acts.appendChild(btn("改", function () { editItem(it); }));
+      acts.appendChild(btn("删", function () { delItem(it); }));
     } else if (curTab === "done") {
-      acts.appendChild(btn("撤回", function () { setStatus(data, it.id, "todo"); }));
+      acts.appendChild(btn("撤回", function () { setStatus(it.id, "todo"); }));
     } else {
-      acts.appendChild(btn("撤回", function () { setStatus(data, it.id, "todo"); }));
+      acts.appendChild(btn("撤回", function () { setStatus(it.id, "todo"); }));
     }
     div.appendChild(acts);
     box.appendChild(div);
@@ -239,27 +239,34 @@ function withSha(cb) {
   });
 }
 
-function setStatus(data, id, status) {
-  data.items.forEach(function (it) {
-    if (String(it.id) === String(id)) {
-      it.status = status;
-      it.done_at = status === "done" ? today() : null;
-    }
+// 每次操作都重新取 sha：避免连点时用旧 sha 撞 409
+function setStatus(id, status) {
+  withSha(function (data) {
+    data.items.forEach(function (it) {
+      if (String(it.id) === String(id)) {
+        it.status = status;
+        it.done_at = status === "done" ? today() : null;
+      }
+    });
+    save(data, "#" + id + " -> " + status);
   });
-  save(data, "#" + id + " -> " + status);
 }
 
-function editItem(data, it) {
+function editItem(it) {
   var v = prompt("修改内容：", it.text);
   if (v === null) return;
-  it.text = v.trim();
-  save(data, "edit #" + it.id);
+  withSha(function (data) {
+    data.items.forEach(function (x) { if (String(x.id) === String(it.id)) x.text = v.trim(); });
+    save(data, "edit #" + it.id);
+  });
 }
 
-function delItem(data, it) {
+function delItem(it) {
   if (!confirm("删除 #" + it.id + " ？")) return;
-  data.items = data.items.filter(function (x) { return String(x.id) !== String(it.id); });
-  save(data, "delete #" + it.id);
+  withSha(function (data) {
+    data.items = data.items.filter(function (x) { return String(x.id) !== String(it.id); });
+    save(data, "delete #" + it.id);
+  });
 }
 
 function addItem() {
