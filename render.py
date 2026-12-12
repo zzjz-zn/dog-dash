@@ -27,7 +27,7 @@ def render_tabs(active, cnt):
     for t in TAB_ORDER:
         cls = "tab on" if t == active else "tab"
         out.append(
-            '<a class="%s" href="/?tab=%s" data-tab="%s">%s %d</a>'
+            '<a class="%s" href="?tab=%s" data-tab="%s">%s %d</a>'
             % (cls, t, t, TAB_LABEL[t], len(cnt[t]))
         )
     return "\n".join(out)
@@ -156,7 +156,7 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
         "{{CALENDAR}}": render_calendar(today),
         "{{NEWS}}": render_news(),
         "{{QUOTE}}": esc(store.quote_of_day()),
-        "{{REFRESH_META}}": "%d;url=/?tab=%s" % (refresh_seconds, tab),
+        "{{REFRESH_META}}": "%d;url=?tab=%s" % (refresh_seconds, tab),
         "{{FOOTER_L}}": "更新 %s ｜ 点狗狗会说话" % now.strftime("%H:%M"),
         "{{FOOTER_R}}": "每小时轮换 · %d 只" % len(dog_list),
     }
