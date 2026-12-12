@@ -53,9 +53,9 @@
       "id": 7,
       "text": "dataapi 数据日期写进数据依据",
       "note": "dataapi 数据日期-陈方圆（数据能力服务平台）。数据依据里，所有工具数据日期，年月日。",
-      "status": "todo",
+      "status": "done",
       "created": "2026-12-12",
-      "done_at": null
+      "done_at": "2026-12-12"
     },
     {
       "id": 8,
@@ -74,5 +74,5 @@
       "done_at": null
     }
   ],
-  "__sha": "4c111add5f68253372733124bf0d240f4a6302d2"
+  "__sha": "7a6c552290781d0574ed99fa870e26e8214a3d5c"
 }
