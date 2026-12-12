@@ -28,7 +28,7 @@ def render_tabs(active, cnt):
         cls = "tab on" if t == active else "tab"
         out.append(
             '<a class="%s" href="#" data-tab="%s">%s %d</a>'
-            % (cls, t, t, TAB_LABEL[t], len(cnt[t]))
+            % (cls, t, TAB_LABEL[t], len(cnt[t]))
         )
     return "\n".join(out)
 
@@ -150,7 +150,8 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
         "{{DATE}}": "%d月%d日 周%s" % (today.month, today.day, WEEK[today.weekday()]),
         "{{LINE}}": esc(store.current_line()),
         "{{TAB}}": tab,
-        "{{TABS}}": render_tabs(tab, cnt),        "{{PANES}}": render_panes(tab, cnt, page, static),
+        "{{TABS}}": render_tabs(tab, cnt),
+        "{{PANES}}": render_panes(tab, cnt, page, static),
         "{{PROGRESS_TXT}}": "%d / %d 件" % (done_n, total),
         "{{PROGRESS_PCT}}": str(pct),
         "{{CALENDAR}}": render_calendar(today),
