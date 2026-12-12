@@ -5,7 +5,7 @@
       "id": 1,
       "text": "PCRM 客户列表权限优先级",
       "note": "pcrm客户列表 权限功能优先级（找时间和pcrm沟通）",
-      "status": "done",
+      "status": "todo",
       "created": "2026-12-12",
       "done_at": "2026-12-12"
     },
