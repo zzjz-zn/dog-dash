@@ -11,7 +11,7 @@ DIR="/mnt/us/documents/.dogdash"
 IMG="$DIR/dash.png"
 PID="$DIR/full.pid"
 FBINK="/mnt/us/libkh/bin/fbink"
-INTERVAL=60
+INTERVAL=300
 SELF="/mnt/us/documents/狗狗看板-全屏模式.sh"
 FDIR="/usr/java/lib/fonts"
 CLOCK_FONT="$FDIR/Bookerly-Bold.ttf"
@@ -63,12 +63,12 @@ status_text() {
 # PNG 里时钟/状态是留白的，这里按新版式的坐标盖上去
 stamp() {
     [ -x "$FBINK" ] || return 0
-    "$FBINK" -q -t "regular=$CLOCK_FONT,px=156,top=80,left=558" "$(date +%H:%M)" 2>/dev/null
+    "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$(date +%H:%M)" 2>/dev/null
     cjk=""
     for f in CJK.ttf STHeiti.ttf Hei.ttf DroidSansFallback.ttf simsun.ttc; do
         [ -f "$FDIR/$f" ] && { cjk="$FDIR/$f"; break; }
     done
-    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=238,left=560" "$(status_text)" 2>/dev/null
+    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=258,left=580" "$(status_text)" 2>/dev/null
     return 0
 }
 
@@ -93,4 +93,4 @@ fi
 mkdir -p "$DIR"
 FULL_LOOP=1 nohup sh "$SELF" >/dev/null 2>&1 &
 sleep 1
-echo "全屏模式已启动：每 ${INTERVAL} 秒重绘一次"
+echo "全屏模式已启动：每 $((INTERVAL/60)) 分钟重绘一次"

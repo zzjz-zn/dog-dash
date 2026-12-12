@@ -100,6 +100,38 @@ def weather_text():
     )
 
 
+def clothing_text():
+    """根据当前温度和天气给一句穿衣/带伞建议。"""
+    w = get_weather()
+    if not w:
+        return ""
+    t = w["cur"]
+    cond = w["cond"]
+
+    if t <= 5:
+        wear = "羽绉服"
+    elif t <= 10:
+        wear = "昵外套 + 毛衣"
+    elif t <= 15:
+        wear = "外套 + 长袖"
+    elif t <= 20:
+        wear = "薄外套"
+    elif t <= 25:
+        wear = "长袖或衬衫"
+    else:
+        wear = "短袖"
+
+    tips = []
+    if "雨" in cond or "雪" in cond:
+        tips.append("带伞")
+    if t >= 28:
+        tips.append("防晒")
+    if w.get("tmax", 0) - w.get("tmin", 0) >= 8:
+        tips.append("早晚温差大")
+
+    return "穿 " + wear + (" · " + " · ".join(tips) if tips else "")
+
+
 def weather_tomorrow():
     w = get_weather()
     if not w or not w.get("tomorrow_cond"):

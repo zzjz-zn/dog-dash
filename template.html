@@ -22,12 +22,13 @@
   .dogwrap img { display: block; width: 265px; height: auto; }
   .dogcap { font-size: 9px; letter-spacing: 1.2px; color: #333; margin-top: 3px; }
   .right { margin-left: 279px; }
-  .clock { font-size: 78px; line-height: 0.9; letter-spacing: -2px; font-weight: bold; }
-  .status { font-size: 11px; color: #333; margin-top: 6px; letter-spacing: 0.3px; }
-  .meta { overflow: hidden; margin-top: 10px; }
-  .meta .day { float: left; font-size: 12px; }
-  .meta .day b { font-size: 20px; }
-  .meta .wx { float: right; text-align: right; font-size: 10px; color: #333; line-height: 1.5; }
+  .clock { font-size: 78px; line-height: 0.9; height: 71px; letter-spacing: -2px; font-weight: bold; }
+  .status { font-size: 11px; color: #333; margin-top: 6px; min-height: 15px; letter-spacing: 0.3px; }
+  .meta { margin-top: 10px; }
+  .meta .day { font-size: 13px; }
+  .meta .day b { font-size: 17px; }
+  .meta .wx { font-size: 11px; color: #222; margin-top: 3px; }
+  .meta .wear { font-size: 11px; color: #444; margin-top: 2px; }
 
   /* 狗台词：一行小字，不占地方 */
   .line {
@@ -82,8 +83,9 @@
       <div class="clock" id="clock">{{CLOCK}}</div>
       <div class="status" id="cd">{{COUNTDOWN}}</div>
       <div class="meta">
-        <div class="day">{{MONTH}}<br><b>{{DAY}}</b> {{WEEK}}</div>
+        <div class="day">{{MONTH}} · <b>{{DAY}}</b> {{WEEK}}</div>
         <div class="wx">{{WEATHER}}</div>
+        <div class="wear">{{CLOTHING}}</div>
       </div>
     </div>
   </div>

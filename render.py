@@ -146,6 +146,7 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
         "{{DAY}}": "%d" % today.day,
         "{{WEEK}}": "周%s" % WEEK[today.weekday()],
         "{{WEATHER}}": esc(weather.weather_text()),
+        "{{CLOTHING}}": esc(weather.clothing_text()),
         "{{DATE}}": "%d月%d日 周%s" % (today.month, today.day, WEEK[today.weekday()]),
         "{{LINE}}": esc(store.current_line()),
         "{{TAB}}": tab,
