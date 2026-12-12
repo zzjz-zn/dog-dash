@@ -1,0 +1,77 @@
+{
+  "next_id": 10,
+  "items": [
+    {
+      "id": 1,
+      "text": "PCRM 客户列表权限优先级",
+      "note": "pcrm客户列表 权限功能优先级（找时间和pcrm沟通）",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 2,
+      "text": "活动权益 K-base 八大客群分类",
+      "note": "活动权益 知识库 k-base 八大客群 总的知识库id、总览描述、单独的分类；活动登记平台",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 3,
+      "text": "卡片：横屏表格卡",
+      "note": "卡片—横屏表格的卡",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 4,
+      "text": "基金查询 F&Q 兜底 + 全网搜",
+      "note": "基金查询，F&Q 兜底、全网搜",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 5,
+      "text": "首页推荐接口 5 条兜底 + 意图兜底",
+      "note": "前端首页问题 推荐接口问题。配5个问题兜底。对话历史表，热点统计。业务场景按照意图。推荐问、基金、理财、资管、信托、活动，对应意图无情况，不进行展示。",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 6,
+      "text": "回答完跟随问",
+      "note": "回答完跟随问。",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 7,
+      "text": "dataapi 数据日期写进数据依据",
+      "note": "dataapi 数据日期-陈方圆（数据能力服务平台）。数据依据里，所有工具数据日期，年月日。",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 8,
+      "text": "问题集测评：基础题库每天 50 题",
+      "note": "问题集 上线测评 基础题库，每天50题。（找蚂蚁发送，建企微群）",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    },
+    {
+      "id": 9,
+      "text": "工具拆分 vs 工具描述",
+      "note": "工具是否要拆分、下下周，模型自主选择工具的字段。还是定义工具描述？？？",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
+    }
+  ]
+}

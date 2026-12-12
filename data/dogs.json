@@ -1,0 +1,77 @@
+{
+  "_note": "按数组顺序每小时轮换一只：index = 当前小时 % 数组长度。凑满 12 条就是 12 小时一轮。file 对应 assets/dogs/ 下的文件名。",
+  "dogs": [
+    {
+      "file": "01_eat.png",
+      "label": "干饭",
+      "en": "EAT",
+      "lines": ["先吃饭，工作的事吃完饭再说。", "今天的菜有点咸，但我不挑。"]
+    },
+    {
+      "file": "02_milk_tea.png",
+      "label": "奶茶",
+      "en": "MILK TEA",
+      "lines": ["奶茶到了，谁也别惹我。", "三分糖，是我的底线。"]
+    },
+    {
+      "file": "03_fart.png",
+      "label": "放屁",
+      "en": "FART",
+      "lines": ["……不是我。", "刚才那声，风大。"]
+    },
+    {
+      "file": "04_zoomies.png",
+      "label": "疯跑",
+      "en": "ZOOMIES",
+      "lines": ["突然想跑两圈！", "憋了一天，跑一下就好。"]
+    },
+    {
+      "file": "05_relax.png",
+      "label": "躺平",
+      "en": "RELAX",
+      "lines": ["躺一会儿，不算摸鱼。", "地板凉，舒服。"]
+    },
+    {
+      "file": "06_play.png",
+      "label": "玩耍",
+      "en": "PLAY",
+      "lines": ["陪我扔一次球。", "就一次，真的。"]
+    },
+    {
+      "file": "07_hungry.png",
+      "label": "饿了",
+      "en": "HUNGRY",
+      "lines": ["几点开饭？", "肚子在叫了，你听见没。"]
+    },
+    {
+      "file": "08_play_games.png",
+      "label": "打游戏",
+      "en": "GAMES",
+      "lines": ["再一局，就一局。", "这波不怪我，队友菜。"]
+    },
+    {
+      "file": "09_sleep.png",
+      "label": "睡觉",
+      "en": "SLEEP",
+      "lines": ["困了，先眯一下。", "有事明天说。"]
+    },
+    {
+      "file": "10_nap.png",
+      "label": "打盹",
+      "en": "NAP",
+      "lines": ["就趴五分钟。", "闹钟响了再叫我。"]
+    },
+    {
+      "file": "11_listen_music.png",
+      "label": "听歌",
+      "en": "MUSIC",
+      "lines": ["这首已经循环第 20 遍了。", "戴耳机就是不想说话。"]
+    },
+    {
+      "file": "12_cool.png",
+      "label": "装酷",
+      "en": "COOL",
+      "lines": ["别问，问就是酷。", "墨镜是本体。"]
+    }
+  ]
+}
