@@ -46,25 +46,7 @@ def render_rows(items, status, tab, page=0, static=False):
     chunk = items[start : start + SHOW_MAX]
     rows = []
     for it in chunk:
-        if static:
-            # 静态页（GitHub Pages）：链接交给前端 JS 处理，直连 GitHub API 改数据
-            acts = '<a href="#" data-id="%s" data-act="done">完成</a> <a href="#" data-id="%s" data-act="ignore">忽略</a>' if status == "todo" else (
-                '<a href="#" data-id="%s" data-act="todo">撤销</a> <a href="#" data-id="%s" data-act="ignore">忽略</a>' if status == "done"
-                else '<a href="#" data-id="%s" data-act="todo">恢复</a> <a href="#" data-id="%s" data-act="done">完成</a>'
-            )
-            acts = acts % (it["id"], it["id"])
-        elif status == "todo":
-            acts = '<a href="/todo/%s/done?tab=%s&page=%d">完成</a> <a href="/todo/%s/ignore?tab=%s&page=%d">忽略</a>'
-        elif status == "done":
-            acts = '<a href="/todo/%s/todo?tab=%s&page=%d">撤销</a> <a href="/todo/%s/ignore?tab=%s&page=%d">忽略</a>'
-        else:
-            acts = '<a href="/todo/%s/todo?tab=%s&page=%d">恢复</a> <a href="/todo/%s/done?tab=%s&page=%d">完成</a>'
-        if not static:
-            acts = acts % (it["id"], tab, page, it["id"], tab, page)
-        rows.append(
-            '<tr><td class="tx">%s</td><td class="act">%s</td></tr>'
-            % (esc(it["text"]), acts)
-        )
+        rows.append('<tr><td class="tx">%s</td></tr>' % esc(it["text"]))
 
     nav = []
     if page > 0:
@@ -110,7 +92,7 @@ def render_calendar(today):
 
 
 def render_news():
-    items = news.get_news(2)
+    items = news.get_news(5)
     if not items:
         return '<div class="empty">资讯暂时取不到，晚点再看。</div>'
     out = []

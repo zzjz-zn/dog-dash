@@ -8,41 +8,37 @@
 <style>
   html, body { background: #fff; color: #000; }
   body { margin: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; line-height: 1.35; }
-  .wrap { padding: 12px 16px 14px 16px; max-width: 620px; margin: 0 auto; }
+  .wrap { padding: 12px 16px 14px 16px; width: 536px; margin: 0 auto; }
 
-  /* ---------- 刊头 ---------- */
+  /* 刊头 */
   .kicker { overflow: hidden; font-size: 10px; letter-spacing: 1.6px; }
   .kicker .l { float: left; }
   .kicker .r { float: right; }
   .rule { border-top: 2px solid #000; margin: 5px 0 0 0; }
-  .hair { border-top: 1px solid #bdbdbd; margin: 6px 0 5px 0; }
 
-  /* ---------- 时钟 + 日期卡 ---------- */
-  .top { overflow: hidden; padding-top: 8px; }
-  .clockbox { float: left; }
-  .clock { font-size: 54px; line-height: 0.92; letter-spacing: -1px; font-weight: bold; }
-  .cd { font-size: 10px; color: #444; margin-top: 5px; letter-spacing: 0.5px; }
-  .datecard { float: right; text-align: right; }
-  .datecard .m { font-size: 10px; letter-spacing: 1px; color: #333; }
-  .datecard .d { font-size: 42px; line-height: 0.95; font-weight: bold; margin-top: 1px; }
-  .datecard .w { font-size: 11px; color: #333; margin-top: 1px; }
-  .datecard .wx { font-size: 9px; color: #444; margin-top: 4px; letter-spacing: 0.3px; }
+  /* 上半区：狗 + 时钟/日期/天气 */
+  .hero { overflow: hidden; padding-top: 10px; }
+  .dogwrap { float: left; width: 205px; }
+  .dogwrap img { display: block; width: 205px; height: auto; }
+  .dogcap { font-size: 9px; letter-spacing: 1.2px; color: #333; margin-top: 3px; }
+  .right { margin-left: 219px; }
+  .clock { font-size: 70px; line-height: 0.9; letter-spacing: -2px; font-weight: bold; }
+  .status { font-size: 11px; color: #333; margin-top: 6px; letter-spacing: 0.3px; }
+  .meta { overflow: hidden; margin-top: 10px; }
+  .meta .day { float: left; font-size: 12px; }
+  .meta .day b { font-size: 20px; }
+  .meta .wx { float: right; text-align: right; font-size: 10px; color: #333; line-height: 1.5; }
 
-  /* ---------- 狗狗图 + 台词 ---------- */
-  .hero { overflow: hidden; margin: 4px 0 2px 0; }
-  .dogwrap { float: left; width: 190px; display: block; text-decoration: none; color: #000; }
-  .dogwrap img { display: block; width: 190px; height: auto; }
-  .dogcap { font-size: 9px; letter-spacing: 1.2px; color: #333; margin-top: 2px; }
-  .talk { margin-left: 202px; padding-top: 6px; }
-  .bubble {
+  /* 狗台词：一行小字，不占地方 */
+  .line {
+    margin-top: 10px;
     font-family: "Songti SC", "STSong", "SimSun", serif;
-    font-size: 17px; line-height: 1.45; border-left: 2px solid #000;
-    padding: 2px 0 2px 9px; min-height: 52px;
+    font-size: 13px; color: #333; margin: 8px 0 0 0; border-left: 2px solid #000;
+    padding-left: 8px; white-space: nowrap; overflow: hidden;
   }
-  .hint { font-size: 9px; color: #666; letter-spacing: 1px; margin-top: 5px; }
 
-  /* ---------- 待办 ---------- */
-  .tabs { overflow: hidden; margin-top: 4px; }
+  /* 待办（只读） */
+  .tabs { overflow: hidden; margin-top: 10px; }
   .tab {
     float: left; width: 33.33%; box-sizing: border-box; text-align: center;
     font-size: 11px; padding: 4px 0 3px 0; color: #555;
@@ -52,41 +48,23 @@
   .pane { display: none; }
   .pane.on { display: block; }
   table.list { width: 100%; border-collapse: collapse; }
-  table.list td { padding: 5px 0; font-size: 13px; border-bottom: 1px dotted #bdbdbd; }
+  table.list td { padding: 10px 0; font-size: 15px; border-bottom: 1px dotted #c8c8c8; }
   table.list tr:last-child td { border-bottom: none; }
-  td.act { text-align: right; white-space: nowrap; width: 84px; }
-  td.act a { color: #000; text-decoration: none; font-size: 10px; border-bottom: 1px solid #000; margin-left: 7px; }
-  .empty { font-size: 12px; color: #555; padding: 7px 0; }
+  .empty { font-size: 12px; color: #666; padding: 8px 0; }
   .more { font-size: 10px; color: #555; text-align: right; padding-top: 3px; }
 
-  /* ---------- 进度条 ---------- */
-  .prog { margin-top: 5px; }
-  .prog .t { font-size: 10px; letter-spacing: 1px; color: #333; overflow: hidden; }
-  .prog .t .r { float: right; }
-  .bar { height: 4px; border-bottom: 1px solid #000; margin-top: 3px; }
-  .bar div { height: 4px; background: #000; }
-
-  /* ---------- 日历 ---------- */
-  .sec { font-size: 9px; letter-spacing: 1.6px; color: #333; margin: 6px 0 2px 0; }
-  table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  table.cal th { font-size: 9px; font-weight: normal; color: #888; padding: 1px 0; }
-  table.cal td { text-align: center; font-size: 11px; padding: 0; color: #000; }
-  table.cal td.off { color: #fff; }
-  table.cal td.wk { color: #888; }
-  table.cal td.today { background: #000; color: #fff; font-weight: bold; }
-
-  /* ---------- 资讯 ---------- */
-  .news .n { font-size: 12px; padding: 2px 0; border-bottom: 1px dotted #d0d0d0; overflow: hidden; }
+  /* 资讯 */
+  .sec { font-size: 9px; letter-spacing: 1.6px; color: #333; border-bottom: 1px solid #000; padding-bottom: 2px; margin: 10px 0 4px 0; }
+  .news .n { font-size: 12px; padding: 4px 0; border-bottom: 1px dotted #d0d0d0; overflow: hidden; }
   .news .n:last-child { border-bottom: none; }
   .news .tm { float: right; font-size: 9px; color: #666; padding-left: 8px; line-height: 18px; }
 
-  /* ---------- 鸡汤 + 页脚 ---------- */
-  .quote { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 13px; line-height: 1.5; margin-top: 6px; }
+  /* 鸡汤 + 页脚 */
+  .quote { font-family: "Songti SC", "STSong", "SimSun", serif; font-size: 13px; line-height: 1.5; margin-top: 10px; }
   .quote .mk { color: #888; }
   .foot { font-size: 9px; color: #777; letter-spacing: 0.6px; margin-top: 6px; overflow: hidden; }
   .foot .l { float: left; }
   .foot .r { float: right; }
-
 </style>
 </head>
 <body>
@@ -95,37 +73,25 @@
   <div class="kicker"><span class="l">KINDLE / 狗狗打工屋</span><span class="r">{{PAGE}}</span></div>
   <div class="rule"></div>
 
-  <div class="top">
-    <div class="clockbox">
-      <div class="clock" id="clock">{{CLOCK}}</div>
-      <div class="cd" id="cd">{{COUNTDOWN}}</div>
-    </div>
-    <div class="datecard">
-      <div class="m">{{MONTH}}</div>
-      <div class="d">{{DAY}}</div>
-      <div class="w">{{WEEK}}</div>
-      <div class="wx">{{WEATHER}}</div>
-    </div>
-  </div>
-
-  <div class="hair"></div>
-
   <div class="hero">
-    <a class="dogwrap" id="dog" href="/pet?tab={{TAB}}">
+    <div class="dogwrap" id="dog">
       <img src="{{DOG_IMG}}" alt="{{DOG_LABEL}}">
       <div class="dogcap">{{DOG_LABEL}} / {{DOG_EN}}</div>
-    </a>
-    <div class="talk">
-      <div class="bubble" id="bubble">{{LINE}}</div>
-      <div class="hint">轻点一下 / PET</div>
+    </div>
+    <div class="right">
+      <div class="clock" id="clock">{{CLOCK}}</div>
+      <div class="status" id="cd">{{COUNTDOWN}}</div>
+      <div class="meta">
+        <div class="day">{{MONTH}}<br><b>{{DAY}}</b> {{WEEK}}</div>
+        <div class="wx">{{WEATHER}}</div>
+      </div>
     </div>
   </div>
+
+  <div class="line" id="bubble">{{LINE}}</div>
 
   <div class="tabs">{{TABS}}</div>
   <div class="panes">{{PANES}}</div>
-
-  <div class="sec">本月日历 / CALENDAR</div>
-  {{CALENDAR}}
 
   <div class="sec">AI 今日 / FEED</div>
   <div class="news">{{NEWS}}</div>
@@ -140,6 +106,7 @@
 (function () {
   var TAB = "{{TAB}}";
 
+  // tab 切换
   var links = document.getElementsByTagName("a");
   for (var i = 0; i < links.length; i++) {
     if (links[i].getAttribute("data-tab")) {
@@ -162,24 +129,17 @@
     }
   }
 
-  // 点狗狗：优先用 XHR 局部换台词；JS 不可用时链接会直接跳转 /pet
+  // 点狗：换一句台词（本地随机，不写数据）
   var dog = document.getElementById("dog");
   if (dog) {
     dog.onclick = function () {
-      var xhr = new XMLHttpRequest();
-      xhr.open("GET", "/api/pet?tab=" + TAB, true);
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 4 && xhr.status === 200) {
-          var d = null;
-          try { d = eval("(" + xhr.responseText + ")"); } catch (e) { return; }
-          document.getElementById("bubble").innerHTML = d.line;
-        }
-      };
-      xhr.send(null);
+      var L = window.DOG_LINES || [];
+      if (L.length) document.getElementById("bubble").innerHTML = L[Math.floor(Math.random() * L.length)];
       return false;
     };
   }
 
+  // 时钟：Kindle 浏览器给 UTC，显式 +8 小时
   var el = document.getElementById("clock");
   var cdEl = document.getElementById("cd");
   var SCHED = {{SCHED}};
@@ -192,7 +152,7 @@
     return mm + " 分";
   };
   var tick = function () {
-    var d = new Date(Date.now() + 8 * 3600 * 1000);   // Kindle 浏览器给的是 UTC
+    var d = new Date(Date.now() + 8 * 3600 * 1000);
     if (el) el.innerHTML = pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
     if (cdEl) {
       var m = d.getUTCHours() * 60 + d.getUTCMinutes();
@@ -211,12 +171,11 @@
   tick();
   setInterval(tick, 15000);
 
-  // Kindle 浏览器的媒体查询不可靠：直接量可视高度，按比例缩放整页
+  // 按真实可视区缩放（Kindle 实测 1072x1268）
   var vh = window.innerHeight || document.documentElement.clientHeight;
   var vw = window.innerWidth || document.documentElement.clientWidth;
   var fit = function () {
-    // Kindle 实测可视区是 1072x1268，而版式按 536 宽设计 → 要按宽度也放大
-    var box = document.getElementsByTagName("div")[0];     // .wrap
+    var box = document.getElementsByTagName("div")[0];
     if (!box) return;
     box.style.zoom = "";
     box.style.width = "536px";
@@ -226,12 +185,10 @@
     if (z > 0.3) box.style.zoom = z.toFixed(3);
     document.title = "FIT " + vw + "x" + vh + " doc" + docH + " z" + (box.style.zoom || "1");
   };
-  if (window.addEventListener) {
-    window.addEventListener("load", fit, false);
-  } else {
-    window.onload = fit;
-  }
+  if (window.addEventListener) window.addEventListener("load", fit, false);
+  else window.onload = fit;
   setTimeout(fit, 1200);
+
   if (String(location.search).indexOf("debug") > -1) {
     var d = document.getElementById("dbg");
     if (d) {
@@ -239,127 +196,11 @@
       d.innerHTML = "VIEW " + vw + " x " + vh + " @dpr" + (window.devicePixelRatio || 1);
     }
   }
-
 })();
 </script>
 
 <script>
-/* ---- 公网静态版：只读渲染 + 浏览器直连 GitHub API 写待办 ---- */
 window.DOG_LINES = {{DOG_LINES}};
-(function () {
-  var OWNER = "{{OWNER}}", REPO = "{{REPO}}";
-  if (!REPO) return;                      // 本地服务模式，不接管
-  var KEY = "gh_pat";
-  var TOK_KEY = KEY;
-
-  function tok() {
-    try { return window.localStorage.getItem(TOK_KEY) || ""; } catch (e) { return ""; }
-  }
-  function saveTok(t) {
-    try { window.localStorage.setItem(TOK_KEY, t); } catch (e) {}
-  }
-  function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
-  function b64dec(s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, "")))); }
-
-  function api(method, url, body, cb) {
-    var xhr = new XMLHttpRequest();
-    xhr.open(method, url, true);
-    xhr.setRequestHeader("Authorization", "token " + tok());
-    xhr.setRequestHeader("Accept", "application/vnd.github+json");
-    if (body) xhr.setRequestHeader("Content-Type", "application/json");
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState === 4) cb(xhr.status, xhr.responseText);
-    };
-    xhr.send(body ? JSON.stringify(body) : null);
-  }
-
-  function needTok() {
-    if (tok()) return true;
-    var t = prompt("粘贴 GitHub token（只存在这台设备上）\n建议 fine-grained，只给本仓库 Contents 读写");
-    if (t) { saveTok(t.replace(/\s/g, "")); return true; }
-    return false;
-  }
-
-  function mark(id, act) {
-    var as = document.getElementsByTagName("a");
-    for (var i = 0; i < as.length; i++) {
-      if (as[i].getAttribute("data-id") === String(id)) {
-        var td = as[i].parentNode.parentNode.getElementsByTagName("td")[0];
-        if (td && td.innerHTML.indexOf("✓") < 0) td.innerHTML = "✓ " + td.innerHTML;
-      }
-    }
-  }
-
-  var busy = false;   // 墨水屏容易双击，先锁住
-
-  function writeTodo(id, act, attempt) {
-    if (!needTok()) return false;
-    if (busy) return false;
-    busy = true;
-    attempt = attempt || 0;
-    var base = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/data/todos.json";
-    api("GET", base, null, function (st, txt) {
-      if (st !== 200) {
-        busy = false;
-        alert("读取失败 " + st + "\n\n404 通常=token 没有这个仓库的 Contents 读写权限\n要重设 token，打开本页地址后加 ?forget=1");
-        return;
-      }
-      var f = JSON.parse(txt);
-      var data;
-      try { data = JSON.parse(b64dec(f.content)); } catch (e) { busy = false; return; }
-      for (var i = 0; i < data.items.length; i++) {
-        if (String(data.items[i].id) === String(id)) data.items[i].status = act;
-      }
-      api("PUT", base, {
-        message: "todo " + id + " -> " + act,
-        content: b64enc(JSON.stringify(data, null, 2)),
-        sha: f.sha,
-        branch: "main"
-      }, function (st2) {
-        if (st2 === 200 || st2 === 201) {
-          busy = false;
-          mark(id, act);
-        } else if (st2 === 409 && attempt < 2) {
-          // 撞到别人刚改过：重新取一次 sha 再写
-          busy = false;
-          writeTodo(id, act, attempt + 1);
-        } else {
-          busy = false;
-          alert("写入失败 " + st2 + "\n检查 token 是否给了 Contents: Read and write");
-        }
-      });
-    });
-    return false;
-  }
-
-  // ?forget=1 清除本机保存的 token
-  if (String(location.search).indexOf("forget") > -1) {
-    try { window.localStorage.removeItem(TOK_KEY); } catch (e) {}
-    alert("已清除本机 token，下次点待办会重新要你粘贴");
-  }
-
-  // 点狗：本地随机台词
-  var dog = document.getElementById("dog");
-  if (dog) {
-    dog.onclick = function () {
-      var L = window.DOG_LINES || [];
-      if (L.length) {
-        document.getElementById("bubble").innerHTML = L[Math.floor(Math.random() * L.length)];
-      }
-      return false;
-    };
-  }
-
-  // 待办按钮
-  var links = document.getElementsByTagName("a");
-  for (var i = 0; i < links.length; i++) {
-    if (links[i].getAttribute("data-id")) {
-      links[i].onclick = function () {
-        return writeTodo(this.getAttribute("data-id"), this.getAttribute("data-act"));
-      };
-    }
-  }
-})();
 </script>
 </body>
 </html>

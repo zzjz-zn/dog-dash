@@ -62,7 +62,7 @@ def main():
     SITE.mkdir(parents=True)
 
     # 静态版：不翻页、不切 tab（贴图用第一页），交互靠前端
-    html = render.render("todo", 3600, 0, owner=owner, repo=repo, static=True)
+    html = render.render("todo", 600, 0, owner=owner, repo=repo, static=True)
     (SITE / "index.html").write_text(html, encoding="utf-8")
 
     # 截图专用：去掉所有 <script>，让时钟/状态保持留白，交给设备自己盖
