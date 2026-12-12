@@ -42,19 +42,18 @@ def render_rows(items, status, tab, page=0, static=False):
         }[status]
         return '<div class="empty">%s</div>' % tip
 
-    start = page * SHOW_MAX
-    chunk = items[start : start + SHOW_MAX]
     rows = []
-    for it in chunk:
+    for i, it in enumerate(items):
         rows.append('<tr><td class="tx">%s</td></tr>' % esc(it["text"]))
 
-    nav = []
-    if page > 0:
-        nav.append('<a href="/?tab=%s&page=%d">← 前 %d 条</a>' % (tab, page - 1, SHOW_MAX))
-    if len(items) > start + SHOW_MAX:
-        nav.append('<a href="/?tab=%s&page=%d">后 %d 条 →</a>' % (tab, page + 1, SHOW_MAX))
-    more = '<div class="more">%s</div>' % " ｜ ".join(nav) if nav else ""
-    return '<table class="list">%s</table>%s' % ("".join(rows), more)
+    nav = (
+        '<div class="more">'
+        '<a href="#" class="pg" data-dir="-1">← 前 4 条</a>'
+        '<span class="pn"></span>'
+        '<a href="#" class="pg" data-dir="1">后 4 条 →</a>'
+        "</div>"
+    )
+    return '<table class="list">%s</table>%s' % ("".join(rows), nav)
 
 
 def render_panes(active, cnt, page=0, static=False):

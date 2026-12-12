@@ -52,7 +52,9 @@
   table.list td { padding: 13px 0; font-size: 15px; border-bottom: 1px dotted #c8c8c8; }
   table.list tr:last-child td { border-bottom: none; }
   .empty { font-size: 12px; color: #666; padding: 8px 0; }
-  .more { font-size: 10px; color: #555; text-align: right; padding-top: 3px; }
+  .more { font-size: 10px; color: #555; text-align: right; padding-top: 4px; }
+  .more a { color: #000; text-decoration: none; border-bottom: 1px solid #000; margin: 0 4px; }
+  .more .pn { color: #666; }
 
   /* 资讯 */
   .sec { font-size: 9px; letter-spacing: 1.6px; color: #333; border-bottom: 1px solid #000; padding-bottom: 2px; margin: 12px 0 4px 0; }
@@ -130,6 +132,49 @@
       };
     }
   }
+
+
+  // 分页：每个 pane 一次显示 4 条
+  var PER = 4;
+  function pagePane(pane, page) {
+    var rows = pane.getElementsByTagName("tr");
+    var total = rows.length;
+    if (!total) return;
+    var maxPage = Math.max(0, Math.ceil(total / PER) - 1);
+    if (page < 0) page = 0;
+    if (page > maxPage) page = maxPage;
+    pane.setAttribute("data-page", page);
+    for (var i = 0; i < rows.length; i++) {
+      rows[i].style.display = (i >= page * PER && i < (page + 1) * PER) ? "" : "none";
+    }
+    var nav = pane.getElementsByClassName("more")[0];
+    if (!nav) return;
+    nav.style.display = total > PER ? "block" : "none";
+    var pn = nav.getElementsByClassName("pn")[0];
+    if (pn) pn.innerHTML = (page + 1) + " / " + (maxPage + 1);
+    var links = nav.getElementsByClassName("pg");
+    if (links[0]) links[0].style.display = page > 0 ? "inline" : "none";
+    if (links[1]) links[1].style.display = page < maxPage ? "inline" : "none";
+  }
+
+  function initPaging() {
+    var panes = document.getElementsByTagName("div");
+    for (var i = 0; i < panes.length; i++) {
+      var p = panes[i];
+      if (!p.getAttribute("data-pane")) continue;
+      pagePane(p, 0);
+      var links = p.getElementsByClassName("pg");
+      for (var j = 0; j < links.length; j++) {
+        links[j].onclick = function () {
+          var pane = this.parentNode.parentNode;   // .more -> .pane
+          var cur = parseInt(pane.getAttribute("data-page") || "0", 10);
+          pagePane(pane, cur + parseInt(this.getAttribute("data-dir"), 10));
+          return false;
+        };
+      }
+    }
+  }
+  initPaging();
 
   // 点狗：换一句台词（本地随机，不写数据）
   var dog = document.getElementById("dog");
