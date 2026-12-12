@@ -6,7 +6,7 @@
 # 用频率赢过系统重绘。代价是每分钟闪一下。
 # 退出：点「狗狗看板-退出全屏」，不需要重启。
 
-SERVER="https://zzjz-zn.github.io/dog-dash"
+SERVER="https://zzjz-zn.github.io"
 DIR="/mnt/us/documents/.dogdash"
 IMG="$DIR/dash.png"
 PID="$DIR/full.pid"
