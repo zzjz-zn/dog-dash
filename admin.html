@@ -30,6 +30,8 @@
 <body>
 <h1>狗狗打工屋 · 管理</h1>
 <div class="sub">写入 zzjz-zn/dog-dash · data/todos.json</div>
+<div id="upd" style="font-size:12px;color:#333;margin-bottom:2px;">数据更新：读取中…</div>
+<div id="readat" style="font-size:12px;color:#888;margin-bottom:12px;"></div>
 
 <div id="auth" class="warn" style="display:none">
   还没有绑定 token。<br>
@@ -123,6 +125,28 @@ function expireDone(data, sha) {
   });
 }
 
+
+function pad2(n) { return (n < 10 ? "0" : "") + n; }
+function fmt(d) {
+  return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()) +
+         " " + pad2(d.getHours()) + ":" + pad2(d.getMinutes());
+}
+
+function showUpdated() {
+  var el = document.getElementById("upd");
+  var u = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/commits?path=" + PATH + "&per_page=1";
+  api("GET", u, null, function (st, txt) {
+    if (st !== 200) { el.textContent = "数据更新：未知（" + st + "）"; return; }
+    var arr = JSON.parse(txt);
+    if (!arr || !arr.length) { el.textContent = "数据更新：无提交记录"; return; }
+    var c = arr[0];
+    var d = new Date(c.commit.committer.date);
+    var mins = Math.round((Date.now() - d.getTime()) / 60000);
+    var ago = mins < 1 ? "刚刚" : mins < 60 ? mins + " 分钟前" : Math.floor(mins / 60) + " 小时前";
+    el.textContent = "数据更新：" + fmt(d) + " · " + ago + " · " + c.commit.message.slice(0, 40);
+  });
+}
+
 function load() {
   if (!tok()) {
     document.getElementById("auth").style.display = "block";
@@ -130,6 +154,7 @@ function load() {
     return;
   }
   document.getElementById("auth").style.display = "none";
+  document.getElementById("readat").textContent = "本页读取：" + fmt(new Date());
   say("读取中…");
   getData(function (data, sha) {
     data.__sha = sha;
@@ -295,6 +320,8 @@ for (var i = 0; i < tabs.length; i++) {
 }
 
 load();
+showUpdated();
+setInterval(showUpdated, 60000);
 </script>
 </body>
 </html>
