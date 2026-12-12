@@ -78,6 +78,21 @@ AI 今日
 
 `output/dog-dash` 里 `shot.py` / `dash.png` 相关能力仍保留，但不再作为默认路径。
 
+## 管理台（手机 / 电脑）
+
+**https://zzjz-zn.github.io/dog-dash/admin.html**
+
+三个 tab，各自只给该状态该有的操作：
+
+| tab | 操作 | 规则 |
+| --- | --- | --- |
+| 待办 | 完成 / 改 / 删 | — |
+| 已办 | 撤回（回到待办） | **只保留近 7 天，超过自动删除**（打开页面时清理并提交一次） |
+| 忽略 | 撤回（回到待办） | — |
+
+首次打开要粘一次 fine-grained token（只选该仓库 + Contents 读写），存在本机 localStorage；
+也可用 `admin.html?t=<token>` 一次性绑定（绑定后地址栏会自动抹掉 token，别加书签）。
+
 ## 交互
 
 | 动作 | 效果 |
