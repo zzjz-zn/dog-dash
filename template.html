@@ -86,6 +86,15 @@
   .foot { font-size: 9px; color: #777; letter-spacing: 0.6px; margin-top: 6px; overflow: hidden; }
   .foot .l { float: left; }
   .foot .r { float: right; }
+
+  /* Kindle 浏览器带地址栏/状态栏，有效高度约 560-600px；按可用高度整体缩放 */
+  @media (max-height: 660px) {
+    body { -webkit-transform: scale(0.86); -webkit-transform-origin: top center;
+           transform: scale(0.86); transform-origin: top center; }
+  }
+  @media (max-height: 600px) {
+    body { -webkit-transform: scale(0.80); transform: scale(0.80); }
+  }
 </style>
 </head>
 <body>
@@ -190,11 +199,11 @@
     return mm + " 分";
   };
   var tick = function () {
-    var d = new Date();
-    if (el) el.innerHTML = pad(d.getHours()) + ":" + pad(d.getMinutes());
+    var d = new Date(Date.now() + 8 * 3600 * 1000);   // Kindle 浏览器给的是 UTC
+    if (el) el.innerHTML = pad(d.getUTCHours()) + ":" + pad(d.getUTCMinutes());
     if (cdEl) {
-      var m = d.getHours() * 60 + d.getMinutes();
-      var day = d.getDay();
+      var m = d.getUTCHours() * 60 + d.getUTCMinutes();
+      var day = d.getUTCDay();
       var t;
       if (day === 0 || day === 6) t = "周末 · 不用上班";
       else if (m < SCHED[0]) t = "距上班 " + fmt(SCHED[0] - m);
