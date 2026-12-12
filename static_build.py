@@ -35,7 +35,8 @@ def render_png(url, out_path, css_w=536, css_h=724, scale=2):
     subprocess.run(
         [
             CHROME, "--headless", "--no-sandbox", "--disable-gpu",
-            "--hide-scrollbars", "--force-device-scale-factor=%d" % scale,
+            "--hide-scrollbars",
+            "--force-device-scale-factor=%d" % scale,
             "--window-size=%d,%d" % (css_w, css_h), "--screenshot=%s" % tmp, url,
         ],
         capture_output=True, timeout=90,
@@ -64,6 +65,11 @@ def main():
     html = render.render("todo", 3600, 0, owner=owner, repo=repo, static=True)
     (SITE / "index.html").write_text(html, encoding="utf-8")
 
+    # 截图专用：去掉所有 <script>，让时钟/状态保持留白，交给设备自己盖
+    import re
+    html_ns = re.sub(r"(?is)<script.*?</script>", "", html)
+    (SITE / "render.html").write_text(html_ns, encoding="utf-8")
+
     # 资源
     shutil.copytree(HERE / "assets", SITE / "assets")
 
@@ -80,8 +86,9 @@ def main():
     port = srv.server_address[1]
     threading.Thread(target=srv.serve_forever, daemon=True).start()
 
-    png = render_png("http://127.0.0.1:%d/index.html" % port, SITE / "dash.png")
+    png = render_png("http://127.0.0.1:%d/render.html" % port, SITE / "dash.png")
     srv.shutdown()
+    (SITE / "render.html").unlink(missing_ok=True)
 
     print("index.html", (SITE / "index.html").stat().st_size, "bytes")
     print("dash.png", "ok" if png else "失败（找不到 chrome）")

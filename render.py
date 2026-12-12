@@ -150,8 +150,8 @@ def render(tab="todo", refresh_seconds=600, page=0, owner="", repo="", static=Fa
         "{{REPO}}": repo,
         "{{DOG_LABEL}}": esc(dog.get("label", "")) if dog else "",
         "{{DOG_EN}}": esc(dog.get("en", "")) if dog else "",
-        "{{CLOCK}}": now.strftime("%H:%M"),
-        "{{COUNTDOWN}}": store.status_text(now),
+        "{{CLOCK}}": "" if static else now.strftime("%H:%M"),
+        "{{COUNTDOWN}}": "" if static else store.status_text(now),
         "{{SCHED}}": "[%d, %d, %d, %d]"
         % (
             store.SCHEDULE[0][0],
