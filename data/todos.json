@@ -1,5 +1,5 @@
 {
-  "next_id": 12,
+  "next_id": 13,
   "items": [
     {
       "id": 1,
@@ -80,7 +80,15 @@
       "status": "todo",
       "created": "2026-12-12",
       "done_at": null
+    },
+    {
+      "id": 12,
+      "text": "1",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
     }
   ],
-  "__sha": "487c1e801827419db70bfa8cd419f5c8ac813665"
+  "__sha": "5f9755846814e54f9cb23db0895a8ddc3a3e2190"
 }
