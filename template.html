@@ -215,12 +215,16 @@
   var vh = window.innerHeight || document.documentElement.clientHeight;
   var vw = window.innerWidth || document.documentElement.clientWidth;
   var fit = function () {
-    document.body.style.zoom = "";                 // 先还原，避免叠加
-    var docH = document.body.scrollHeight || 0;
-    if (vh && docH > vh) {
-      document.body.style.zoom = (vh / docH).toFixed(3);   // 只缩到刚好放得下
-    }
-    document.title = "FIT " + vw + "x" + vh + " doc" + docH + " z" + (document.body.style.zoom || "1");
+    // Kindle 实测可视区是 1072x1268，而版式按 536 宽设计 → 要按宽度也放大
+    var box = document.getElementsByTagName("div")[0];     // .wrap
+    if (!box) return;
+    box.style.zoom = "";
+    box.style.width = "536px";
+    box.style.margin = "0 auto";
+    var docH = box.scrollHeight || 690;
+    var z = Math.min(vw / 536, vh / docH);
+    if (z > 0.3) box.style.zoom = z.toFixed(3);
+    document.title = "FIT " + vw + "x" + vh + " doc" + docH + " z" + (box.style.zoom || "1");
   };
   if (window.addEventListener) {
     window.addEventListener("load", fit, false);
