@@ -80,15 +80,7 @@
       "status": "todo",
       "created": "2026-12-12",
       "done_at": null
-    },
-    {
-      "id": 12,
-      "text": "1",
-      "note": "",
-      "status": "todo",
-      "created": "2026-12-12",
-      "done_at": null
     }
   ],
-  "__sha": "5f9755846814e54f9cb23db0895a8ddc3a3e2190"
+  "__sha": "49ed558fa4e86f6c00ef602763648163737ca273"
 }
