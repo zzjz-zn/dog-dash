@@ -87,14 +87,6 @@
   .foot .l { float: left; }
   .foot .r { float: right; }
 
-  /* Kindle 浏览器带地址栏/状态栏，有效高度约 560-600px；按可用高度整体缩放 */
-  @media (max-height: 660px) {
-    body { -webkit-transform: scale(0.86); -webkit-transform-origin: top center;
-           transform: scale(0.86); transform-origin: top center; }
-  }
-  @media (max-height: 600px) {
-    body { -webkit-transform: scale(0.80); transform: scale(0.80); }
-  }
 </style>
 </head>
 <body>
@@ -141,6 +133,7 @@
   <div class="quote"><span class="mk">“</span>{{QUOTE}}<span class="mk">”</span></div>
 
   <div class="foot"><span class="l">{{FOOTER_L}}</span><span class="r">{{FOOTER_R}}</span></div>
+  <div id="dbg" style="display:none;font-size:26px;font-weight:bold;margin-top:8px;"></div>
 </div>
 
 <script>
@@ -217,6 +210,32 @@
   };
   tick();
   setInterval(tick, 15000);
+
+  // Kindle 浏览器的媒体查询不可靠：直接量可视高度，按比例缩放整页
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  var vw = window.innerWidth || document.documentElement.clientWidth;
+  var fit = function () {
+    document.body.style.zoom = "";                 // 先还原，避免叠加
+    var docH = document.body.scrollHeight || 0;
+    if (vh && docH > vh) {
+      document.body.style.zoom = (vh / docH).toFixed(3);   // 只缩到刚好放得下
+    }
+    document.title = "FIT " + vw + "x" + vh + " doc" + docH + " z" + (document.body.style.zoom || "1");
+  };
+  if (window.addEventListener) {
+    window.addEventListener("load", fit, false);
+  } else {
+    window.onload = fit;
+  }
+  setTimeout(fit, 1200);
+  if (String(location.search).indexOf("debug") > -1) {
+    var d = document.getElementById("dbg");
+    if (d) {
+      d.style.display = "block";
+      d.innerHTML = "VIEW " + vw + " x " + vh + " @dpr" + (window.devicePixelRatio || 1);
+    }
+  }
+
 })();
 </script>
 
