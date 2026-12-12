@@ -66,6 +66,7 @@ def main():
     (SITE / "index.html").write_text(html, encoding="utf-8")
     # 备用入口：新文件名可以绕开设备上顽固的页面缓存
     (SITE / "board.html").write_text(html, encoding="utf-8")
+    (SITE / "kiosk.html").write_text(html, encoding="utf-8")
 
     # 截图专用：去掉所有 <script>，让时钟/状态保持留白，交给设备自己盖
     import re
