@@ -30,6 +30,7 @@
 <body>
 <h1>狗狗打工屋 · 管理</h1>
 <div class="sub">写入 zzjz-zn/dog-dash · data/todos.json</div>
+<div id="who" style="font-size:12px;margin-bottom:2px;">身份：检查中…</div>
 <div id="upd" style="font-size:12px;color:#333;margin-bottom:2px;">数据更新：读取中…</div>
 <div id="readat" style="font-size:12px;color:#888;margin-bottom:12px;"></div>
 
@@ -147,13 +148,38 @@ function showUpdated() {
   });
 }
 
+function showAuth(on) {
+  document.getElementById("auth").style.display = on ? "block" : "none";
+}
+
+// 判断当前 token 是谁、有没有写权限
+function checkAuth() {
+  var el = document.getElementById("who");
+  if (!tok()) {
+    el.innerHTML = "身份：<b>未绑定</b>（现在只能读，写会 404）";
+    showAuth(true);
+    return false;
+  }
+  api("GET", "https://api.github.com/user", null, function (st, txt) {
+    if (st === 200) {
+      var u = JSON.parse(txt);
+      el.innerHTML = "身份：<b>" + u.login + "</b>";
+      showAuth(false);
+    } else {
+      el.innerHTML = "身份：<b>token 无效</b>（" + st + "），请重新绑定";
+      showAuth(true);
+    }
+  });
+  return true;
+}
+
 function load() {
   if (!tok()) {
-    document.getElementById("auth").style.display = "block";
+    showAuth(true);
     document.getElementById("list").innerHTML = "";
     return;
   }
-  document.getElementById("auth").style.display = "none";
+  showAuth(false);
   document.getElementById("readat").textContent = "本页读取：" + fmt(new Date());
   say("读取中…");
   getData(function (data, sha) {
@@ -326,6 +352,7 @@ for (var i = 0; i < tabs.length; i++) {
   }, false);
 }
 
+checkAuth();
 load();
 showUpdated();
 setInterval(showUpdated, 60000);
