@@ -70,6 +70,11 @@ def main():
     html_ns = re.sub(r"(?is)<script.*?</script>", "", html)
     (SITE / "render.html").write_text(html_ns, encoding="utf-8")
 
+    # 管理页（静态，前端直连 GitHub API）
+    src_admin = HERE / "admin.html"
+    if src_admin.exists():
+        shutil.copy(src_admin, SITE / "admin.html")
+
     # 资源
     shutil.copytree(HERE / "assets", SITE / "assets")
 

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>狗狗打工屋 · 管理</title>
+<style>
+  body { margin: 0; padding: 16px; font-family: -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif; font-size: 16px; color: #000; background: #fff; }
+  h1 { font-size: 20px; margin: 0 0 4px 0; }
+  .sub { font-size: 12px; color: #666; margin-bottom: 14px; }
+  .row { display: flex; gap: 8px; margin-bottom: 14px; }
+  input, button { font-size: 16px; padding: 10px; border: 1px solid #000; background: #fff; color: #000; border-radius: 6px; }
+  input { flex: 1; min-width: 0; }
+  button { cursor: pointer; }
+  button.primary { background: #000; color: #fff; }
+  .item { border-top: 1px solid #ddd; padding: 12px 0; }
+  .item .t { font-size: 16px; line-height: 1.4; }
+  .item .t.done { text-decoration: line-through; color: #888; }
+  .item .m { font-size: 12px; color: #888; margin-top: 4px; }
+  .acts { margin-top: 8px; display: flex; gap: 8px; }
+  .acts button { font-size: 13px; padding: 6px 10px; }
+  .empty { color: #888; padding: 16px 0; }
+  #msg { font-size: 13px; color: #444; margin: 6px 0 12px 0; min-height: 18px; }
+  .warn { border: 1px solid #000; padding: 10px; font-size: 13px; margin-bottom: 14px; }
+</style>
+</head>
+<body>
+<h1>狗狗打工屋 · 管理</h1>
+<div class="sub">写入 zzjz-zn/dog-dash 的 data/todos.json，看板 15 分钟内同步</div>
+
+<div id="auth" class="warn" style="display:none">
+  还没有绑定 token。<br>
+  去 <a href="https://github.com/settings/personal-access-tokens" target="_blank">GitHub → Fine-grained tokens</a>
+  建一个：只选 <b>dog-dash</b> 仓库，权限 <b>Contents: Read and write</b>。<br><br>
+  <div class="row">
+    <input id="tok" type="password" placeholder="粘贴 github_pat_...">
+    <button class="primary" onclick="bindToken()">绑定</button>
+  </div>
+</div>
+
+<div class="row">
+  <input id="newtext" placeholder="新待办内容…">
+  <button class="primary" onclick="addItem()">添加</button>
+</div>
+
+<div id="msg"></div>
+<div id="list"></div>
+
+<script>
+var OWNER = "zzjz-zn", REPO = "dog-dash", PATH = "data/todos.json";
+var KEY = "gh_pat";
+
+function tok() { try { return localStorage.getItem(KEY) || ""; } catch (e) { return ""; } }
+function say(s) { document.getElementById("msg").textContent = s || ""; }
+function b64enc(s) { return btoa(unescape(encodeURIComponent(s))); }
+function b64dec(s) { return decodeURIComponent(escape(atob(s.replace(/\s/g, "")))); }
+
+function api(method, url, body, cb) {
+  var xhr = new XMLHttpRequest();
+  xhr.open(method, url, true);
+  xhr.setRequestHeader("Authorization", "token " + tok());
+  xhr.setRequestHeader("Accept", "application/vnd.github+json");
+  if (body) xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onreadystatechange = function () {
+    if (xhr.readyState === 4) cb(xhr.status, xhr.responseText);
+  };
+  xhr.send(body ? JSON.stringify(body) : null);
+}
+
+function bindToken() {
+  var v = document.getElementById("tok").value.replace(/\s/g, "");
+  if (!v) return;
+  try { localStorage.setItem(KEY, v); } catch (e) {}
+  document.getElementById("auth").style.display = "none";
+  load();
+}
+
+function url() {
+  return "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + PATH;
+}
+
+function load() {
+  if (!tok()) {
+    document.getElementById("auth").style.display = "block";
+    document.getElementById("list").innerHTML = "";
+    return;
+  }
+  say("读取中…");
+  api("GET", url(), null, function (st, txt) {
+    if (st !== 200) {
+      say("读取失败 " + st + (st === 404 ? "（token 没有该仓库 Contents 读写权限）" : ""));
+      return;
+    }
+    var f = JSON.parse(txt);
+    var data = JSON.parse(b64dec(f.content));
+    render(data);
+  });
+}
+
+function render(data) {
+  var box = document.getElementById("list");
+  box.innerHTML = "";
+  var order = { todo: 0, done: 1, ignored: 2 };
+  data.items.sort(function (a, b) { return (order[a.status] || 0) - (order[b.status] || 0) || a.id - b.id; });
+  if (!data.items.length) { box.innerHTML = '<div class="empty">还没有待办</div>'; return; }
+  data.items.forEach(function (it) {
+    var div = document.createElement("div");
+    div.className = "item";
+    var label = it.status === "done" ? "完成" : it.status === "ignored" ? "已忽略" : "待办";
+    div.innerHTML =
+      '<div class="t ' + (it.status === "done" ? "done" : "") + '">' + esc(it.text) + '</div>' +
+      '<div class="m">#' + it.id + ' · ' + label + (it.note ? ' · ' + esc(it.note).slice(0, 40) : '') + '</div>' +
+      '<div class="acts">' +
+        (it.status !== "done" ? '<button onclick="setStatus(' + it.id + ',\\'done\\')">完成</button>' : '<button onclick="setStatus(' + it.id + ',\\'todo\\')">撤销</button>') +
+        (it.status !== "ignored" ? '<button onclick="setStatus(' + it.id + ',\\'ignored\\')">忽略</button>' : '') +
+        '<button onclick="editItem(' + it.id + ')">改</button>' +
+        '<button onclick="delItem(' + it.id + ')">删</button>' +
+      '</div>';
+    box.appendChild(div);
+  });
+  say("共 " + data.items.length + " 条");
+}
+
+function esc(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function save(data, msg, after) {
+  say("保存中…");
+  api("GET", url(), null, function (st, txt) {
+    if (st !== 200) { say("读取失败 " + st); return; }
+    var f = JSON.parse(txt);
+    api("PUT", url(), {
+      message: msg,
+      content: b64enc(JSON.stringify(data, null, 2)),
+      sha: f.sha,
+      branch: "main"
+    }, function (st2) {
+      if (st2 === 200 || st2 === 201) { if (after) after(); load(); }
+      else say("保存失败 " + st2);
+    });
+  });
+}
+
+function withData(fn) {
+  api("GET", url(), null, function (st, txt) {
+    if (st !== 200) { say("读取失败 " + st); return; }
+    var f = JSON.parse(txt);
+    var data = JSON.parse(b64dec(f.content));
+    fn(data, f.sha);
+  });
+}
+
+function addItem() {
+  var el = document.getElementById("newtext");
+  var text = el.value.trim();
+  if (!text) return;
+  withData(function (data, sha) {
+    var nid = data.next_id || (data.items.length + 1);
+    data.items.push({ id: nid, text: text, note: "", status: "todo", created: new Date().toISOString().slice(0, 10), done_at: null });
+    data.next_id = nid + 1;
+    api("PUT", url(), { message: "add #" + nid, content: b64enc(JSON.stringify(data, null, 2)), sha: sha, branch: "main" },
+      function (st) {
+        if (st === 200 || st === 201) { el.value = ""; load(); }
+        else say("添加失败 " + st);
+      });
+  });
+}
+
+function setStatus(id, status) {
+  withData(function (data, sha) {
+    data.items.forEach(function (it) {
+      if (String(it.id) === String(id)) {
+        it.status = status;
+        it.done_at = status === "done" ? new Date().toISOString().slice(0, 10) : null;
+      }
+    });
+    api("PUT", url(), { message: "#" + id + " -> " + status, content: b64enc(JSON.stringify(data, null, 2)), sha: sha, branch: "main" },
+      function (st) { if (st === 200 || st === 201) load(); else say("保存失败 " + st); });
+  });
+}
+
+function editItem(id) {
+  withData(function (data, sha) {
+    var it = null;
+    data.items.forEach(function (x) { if (String(x.id) === String(id)) it = x; });
+    if (!it) return;
+    var v = prompt("修改内容：", it.text);
+    if (v === null) return;
+    it.text = v.trim();
+    api("PUT", url(), { message: "edit #" + id, content: b64enc(JSON.stringify(data, null, 2)), sha: sha, branch: "main" },
+      function (st) { if (st === 200 || st === 201) load(); else say("保存失败 " + st); });
+  });
+}
+
+function delItem(id) {
+  withData(function (data, sha) {
+    if (!confirm("确定删除 #" + id + " ？")) return;
+    data.items = data.items.filter(function (x) { return String(x.id) !== String(id); });
+    api("PUT", url(), { message: "delete #" + id, content: b64enc(JSON.stringify(data, null, 2)), sha: sha, branch: "main" },
+      function (st) { if (st === 200 || st === 201) load(); else say("删除失败 " + st); });
+  });
+}
+
+if (String(location.search).indexOf("forget") > -1) {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+}
+load();
+</script>
+</body>
+</html>
