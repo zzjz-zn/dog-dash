@@ -8,7 +8,7 @@
 # 退出方式：长按电源键约 20 秒强制重启（UI 会随系统一起回来）。
 # 进入常驻后 USB 可能不再挂载，要拷文件请先重启。
 
-SERVER="http://192.168.31.26:8790"
+SERVER="https://zzjz-zn.github.io/dog-dash"
 DIR="/mnt/us/documents/.dogdash"
 IMG="$DIR/dash.png"
 PID="$DIR/dash.pid"

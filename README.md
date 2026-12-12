@@ -54,6 +54,17 @@ AI 今日
 - 校验：拿系统时区（`/etc/localtime`）去对定位结果的国家码，不一致会重采样（最多 3 次）。
 - 想固定城市：把 `data/place.json` 的 `mode` 改成 `manual`，它就不再自动覆盖。
 
+## 公网版（GitHub Pages）
+
+主站：**https://zzjz-zn.github.io/dog-dash/**
+贴图：**https://zzjz-zn.github.io/dog-dash/dash.png**（1072×1448 灰度）
+
+- Actions 每 15 分钟跑一次，重新拉天气/资讯、渲染页面和 PNG，部署到 Pages。
+- **电脑不开也照样更新**，Kindle 只连 Wi-Fi 就行。
+- 时区在 workflow 里固定 `TZ=Asia/Shanghai`，否则“按小时换狗”会错 8 小时。
+- 交互：页面不内置任何密钥。首次点「完成/忽略」时会提示粘贴 GitHub token，**只存在 Kindle 本地 localStorage**，之后由浏览器直连 GitHub API 改 `data/todos.json`。
+- 写完到 PNG 更新之间有延迟：Actions 最短 15 分钟一次，实际可能 5–20 分钟。
+
 ## Kindle 端：常驻 + 关屏保
 
 `kindle/documents/` 下四个 scriptlet，拷到 Kindle 的 `documents/` 后会在书库里变成四个条目：

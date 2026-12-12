@@ -5,7 +5,7 @@
 # 会短暂停掉系统 UI，所以能看到不被书库盖住的整屏；2 分钟后自动恢复 UI。
 # 适合验证效果，不适合长期放。
 
-SERVER="http://192.168.31.26:8790"
+SERVER="https://zzjz-zn.github.io/dog-dash"
 DIR="/mnt/us/documents/.dogdash"
 IMG="$DIR/dash.png"
 FBINK="/mnt/us/libkh/bin/fbink"

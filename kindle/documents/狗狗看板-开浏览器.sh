@@ -4,7 +4,7 @@
 # 会尝试唤起内置浏览器并关屏保；包名在 5.16.2.1.1 上未经验证，
 # 没反应就手动在书签里打开页面（两种模式可以共存，不冲突）。
 
-URL="http://192.168.31.26:8790/"
+URL="https://zzjz-zn.github.io/dog-dash/"
 
 lipc-set-prop com.lab126.powerd preventScreenSaver 1 >/dev/null 2>&1
 
