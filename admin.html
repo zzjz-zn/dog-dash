@@ -111,8 +111,8 @@ function render(data) {
       '<div class="t ' + (it.status === "done" ? "done" : "") + '">' + esc(it.text) + '</div>' +
       '<div class="m">#' + it.id + ' · ' + label + (it.note ? ' · ' + esc(it.note).slice(0, 40) : '') + '</div>' +
       '<div class="acts">' +
-        (it.status !== "done" ? '<button onclick="setStatus(' + it.id + ',\\'done\\')">完成</button>' : '<button onclick="setStatus(' + it.id + ',\\'todo\\')">撤销</button>') +
-        (it.status !== "ignored" ? '<button onclick="setStatus(' + it.id + ',\\'ignored\\')">忽略</button>' : '') +
+        (it.status !== "done" ? '<button onclick="setStatus(' + it.id + ',\'done\')">完成</button>' : '<button onclick="setStatus(' + it.id + ',\'todo\')">撤销</button>') +
+        (it.status !== "ignored" ? '<button onclick="setStatus(' + it.id + ',\'ignored\')">忽略</button>' : '') +
         '<button onclick="editItem(' + it.id + ')">改</button>' +
         '<button onclick="delItem(' + it.id + ')">删</button>' +
       '</div>';
@@ -202,9 +202,18 @@ function delItem(id) {
   });
 }
 
-if (String(location.search).indexOf("forget") > -1) {
-  try { localStorage.removeItem(KEY); } catch (e) {}
-}
+// ?t=github_pat_xxx 可直接绑定（绑定后从地址栏抹掉，避免留在历史里）
+(function () {
+  var q = String(location.search);
+  var m = q.match(/[?&]t=([^&]+)/);
+  if (m) {
+    try { localStorage.setItem(KEY, decodeURIComponent(m[1])); } catch (e) {}
+    if (history.replaceState) history.replaceState(null, "", location.pathname);
+  }
+  if (q.indexOf("forget") > -1) {
+    try { localStorage.removeItem(KEY); } catch (e) {}
+  }
+})();
 load();
 </script>
 </body>
