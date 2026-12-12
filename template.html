@@ -294,7 +294,7 @@ window.DOG_LINES = {{DOG_LINES}};
     if (!needTok()) return false;
     var base = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/data/todos.json";
     api("GET", base, null, function (st, txt) {
-      if (st !== 200) { alert("读取失败 " + st); return; }
+      if (st !== 200) { alert("读取失败 " + st + "\n\n404 通常=token 没有这个仓库的 Contents 读写权限\n请检查 fine-grained token 的权限设置\n要重设 token，打开本页地址后加 ?forget=1"); return; }
       var f = JSON.parse(txt);
       var data = JSON.parse(b64dec(f.content));
       for (var i = 0; i < data.items.length; i++) {
@@ -306,10 +306,16 @@ window.DOG_LINES = {{DOG_LINES}};
         sha: f.sha
       }, function (st2) {
         if (st2 === 200 || st2 === 201) mark(id, act);
-        else alert("写入失败 " + st2 + "（检查 token 权限）");
+        else alert("写入失败 " + st2 + "\n检查 token 是否给了 Contents: Read and write");
       });
     });
     return false;
+  }
+
+  // ?forget=1 清除本机保存的 token
+  if (String(location.search).indexOf("forget") > -1) {
+    try { window.localStorage.removeItem(TOK_KEY); } catch (e) {}
+    alert("已清除本机 token，下次点待办会重新要你粘贴");
   }
 
   // 点狗：本地随机台词
