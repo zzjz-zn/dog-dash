@@ -92,7 +92,7 @@ def render_calendar(today):
 
 
 def render_news():
-    items = news.get_news(5)
+    items = news.get_news(6)
     if not items:
         return '<div class="empty">资讯暂时取不到，晚点再看。</div>'
     out = []
