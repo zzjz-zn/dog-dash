@@ -290,23 +290,43 @@ window.DOG_LINES = {{DOG_LINES}};
     }
   }
 
-  function writeTodo(id, act) {
+  var busy = false;   // 墨水屏容易双击，先锁住
+
+  function writeTodo(id, act, attempt) {
     if (!needTok()) return false;
+    if (busy) return false;
+    busy = true;
+    attempt = attempt || 0;
     var base = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/data/todos.json";
     api("GET", base, null, function (st, txt) {
-      if (st !== 200) { alert("读取失败 " + st + "\n\n404 通常=token 没有这个仓库的 Contents 读写权限\n请检查 fine-grained token 的权限设置\n要重设 token，打开本页地址后加 ?forget=1"); return; }
+      if (st !== 200) {
+        busy = false;
+        alert("读取失败 " + st + "\n\n404 通常=token 没有这个仓库的 Contents 读写权限\n要重设 token，打开本页地址后加 ?forget=1");
+        return;
+      }
       var f = JSON.parse(txt);
-      var data = JSON.parse(b64dec(f.content));
+      var data;
+      try { data = JSON.parse(b64dec(f.content)); } catch (e) { busy = false; return; }
       for (var i = 0; i < data.items.length; i++) {
         if (String(data.items[i].id) === String(id)) data.items[i].status = act;
       }
       api("PUT", base, {
         message: "todo " + id + " -> " + act,
         content: b64enc(JSON.stringify(data, null, 2)),
-        sha: f.sha
+        sha: f.sha,
+        branch: "main"
       }, function (st2) {
-        if (st2 === 200 || st2 === 201) mark(id, act);
-        else alert("写入失败 " + st2 + "\n检查 token 是否给了 Contents: Read and write");
+        if (st2 === 200 || st2 === 201) {
+          busy = false;
+          mark(id, act);
+        } else if (st2 === 409 && attempt < 2) {
+          // 撞到别人刚改过：重新取一次 sha 再写
+          busy = false;
+          writeTodo(id, act, attempt + 1);
+        } else {
+          busy = false;
+          alert("写入失败 " + st2 + "\n检查 token 是否给了 Contents: Read and write");
+        }
       });
     });
     return false;
