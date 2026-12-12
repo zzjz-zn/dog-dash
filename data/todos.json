@@ -1,5 +1,5 @@
 {
-  "next_id": 11,
+  "next_id": 12,
   "items": [
     {
       "id": 1,
@@ -72,7 +72,15 @@
       "status": "todo",
       "created": "2026-12-12",
       "done_at": null
+    },
+    {
+      "id": 11,
+      "text": "参加年终汇报表达课",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-12",
+      "done_at": null
     }
   ],
-  "__sha": "7a6c552290781d0574ed99fa870e26e8214a3d5c"
+  "__sha": "487c1e801827419db70bfa8cd419f5c8ac813665"
 }
