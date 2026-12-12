@@ -2,7 +2,7 @@ name: render
 
 on:
   schedule:
-    - cron: "*/15 * * * *"      # 每 15 分钟（GitHub 可能延迟几分钟）
+    - cron: "*/5 * * * *"       # 每 5 分钟（GitHub 最小粒度，可能延迟）
   workflow_dispatch:
   push:
     branches: [main]
