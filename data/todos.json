@@ -61,9 +61,9 @@
       "id": 8,
       "text": "问题集测评：基础题库每天 50 题",
       "note": "问题集 上线测评 基础题库，每天50题。（找蚂蚁发送，建企微群）",
-      "status": "todo",
+      "status": "done",
       "created": "2026-12-12",
-      "done_at": null
+      "done_at": "2026-12-14"
     },
     {
       "id": 9,
@@ -82,5 +82,5 @@
       "done_at": null
     }
   ],
-  "__sha": "e329454445c8c1a28654c873d71c0d74ebb7af5b"
+  "__sha": "a90399acad92a97c308de4c3a43caa654ec97266"
 }
