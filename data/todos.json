@@ -1,5 +1,5 @@
 {
-  "next_id": 13,
+  "next_id": 14,
   "items": [
     {
       "id": 1,
@@ -80,7 +80,15 @@
       "status": "done",
       "created": "2026-12-12",
       "done_at": "2026-12-14"
+    },
+    {
+      "id": 13,
+      "text": "瑞幸新活动需求评审",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-14",
+      "done_at": null
     }
   ],
-  "__sha": "dc05d99527fa4b04597c1f0c5894049847f76d0e"
+  "__sha": "319a17e578385a29d77c40de34f528cdcf895756"
 }
