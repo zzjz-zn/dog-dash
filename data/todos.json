@@ -91,12 +91,12 @@
     },
     {
       "id": 14,
-      "text": "驾驶舱数据口径",
+      "text": "驾驶舱数据口径输出，下发需求项",
       "note": "",
       "status": "todo",
       "created": "2026-12-14",
       "done_at": null
     }
   ],
-  "__sha": "9a55e990f12b252b66b0ef424297f06357df89d5"
+  "__sha": "4f52644c360fa710ce2c0e5480396b2ead28ebd0"
 }
