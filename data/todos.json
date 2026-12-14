@@ -1,5 +1,5 @@
 {
-  "next_id": 15,
+  "next_id": 16,
   "items": [
     {
       "id": 1,
@@ -96,7 +96,15 @@
       "status": "todo",
       "created": "2026-12-14",
       "done_at": null
+    },
+    {
+      "id": 15,
+      "text": "下发权益系统需求项",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-14",
+      "done_at": null
     }
   ],
-  "__sha": "4f52644c360fa710ce2c0e5480396b2ead28ebd0"
+  "__sha": "fef2ae534d18d93e12f42203056022b1b49d114d"
 }
