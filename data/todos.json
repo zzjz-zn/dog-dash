@@ -77,10 +77,10 @@
       "id": 11,
       "text": "参加年终汇报表达课",
       "note": "",
-      "status": "todo",
+      "status": "done",
       "created": "2026-12-12",
-      "done_at": null
+      "done_at": "2026-12-14"
     }
   ],
-  "__sha": "a90399acad92a97c308de4c3a43caa654ec97266"
+  "__sha": "dc05d99527fa4b04597c1f0c5894049847f76d0e"
 }
