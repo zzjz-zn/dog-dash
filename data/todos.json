@@ -69,9 +69,9 @@
       "id": 9,
       "text": "工具拆分 vs 工具描述",
       "note": "工具是否要拆分、下下周，模型自主选择工具的字段。还是定义工具描述？？？",
-      "status": "todo",
+      "status": "done",
       "created": "2026-12-12",
-      "done_at": null
+      "done_at": "2026-12-14"
     },
     {
       "id": 11,
@@ -98,5 +98,5 @@
       "done_at": null
     }
   ],
-  "__sha": "9ea814478af4525c30d0ec37fb0be0e475b674cc"
+  "__sha": "9a55e990f12b252b66b0ef424297f06357df89d5"
 }
