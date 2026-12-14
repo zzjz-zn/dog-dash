@@ -1,5 +1,5 @@
 {
-  "next_id": 14,
+  "next_id": 15,
   "items": [
     {
       "id": 1,
@@ -88,7 +88,15 @@
       "status": "todo",
       "created": "2026-12-14",
       "done_at": null
+    },
+    {
+      "id": 14,
+      "text": "驾驶舱数据口径",
+      "note": "",
+      "status": "todo",
+      "created": "2026-12-14",
+      "done_at": null
     }
   ],
-  "__sha": "319a17e578385a29d77c40de34f528cdcf895756"
+  "__sha": "66c91f81e5b6350759a5df756ce6227ad61e8497"
 }
