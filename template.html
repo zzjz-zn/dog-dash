@@ -85,7 +85,7 @@
       <div class="clock" id="clock">{{CLOCK}}</div>
       <div class="status" id="cd">{{COUNTDOWN}}</div>
       <div class="meta">
-        <div class="day">{{MONTH}} · <b>{{DAY}}</b> {{WEEK}}</div>
+        <div class="day" id="dayline">{{MONTH}} · <b>{{DAY}}</b> {{WEEK}}</div>
         <div class="wx">{{WEATHER}}</div>
         <div class="wear">{{CLOTHING}}</div>
       </div>
@@ -109,6 +109,85 @@
 <script>
 (function () {
   var TAB = "{{TAB}}";
+
+
+  // ---- 浏览器端实时化：日期 / 天气 / 穿衣 / 狗（不依赖构建）----
+  var WMO = {0:"晴",1:"晴间多云",2:"多云",3:"阴",45:"雾",48:"雾凇",51:"毛毛雨",53:"毛毛雨",55:"毛毛雨",
+             56:"冻雨",57:"冻雨",61:"小雨",63:"中雨",65:"大雨",66:"冻雨",67:"冻雨",71:"小雪",73:"中雪",75:"大雪",77:"雪粒",
+             80:"阵雨",81:"阵雨",82:"强阵雨",85:"阵雪",86:"阵雪",95:"雷阵雨",96:"雷阵雨",99:"雷阵雨"};
+  var WEEKCN = ["周日","周一","周二","周三","周四","周五","周六"];
+
+  function bj() { return new Date(Date.now() + 8 * 3600 * 1000); }
+
+  function refreshDate() {
+    var d = bj();
+    var el = document.getElementById("dayline");
+    if (!el) return;
+    el.innerHTML = (d.getUTCMonth() + 1) + "月 · <b>" + d.getUTCDate() + "</b> " + WEEKCN[d.getUTCDay()];
+  }
+
+  function wearFor(t, cond) {
+    var w;
+    if (t <= 5) w = "羽绒服";
+    else if (t <= 10) w = "呢外套 + 毛衣";
+    else if (t <= 15) w = "外套 + 长袖";
+    else if (t <= 20) w = "薄外套";
+    else if (t <= 25) w = "长袖或衬衫";
+    else w = "短袖";
+    var tips = [];
+    if (String(cond).indexOf("雨") >= 0 || String(cond).indexOf("雪") >= 0) tips.push("带伞");
+    if (t >= 28) tips.push("防晒");
+    return "穿 " + w + (tips.length ? " · " + tips.join(" · ") : "");
+  }
+
+  function refreshWeather() {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=30.2943&longitude=120.1663"
+            + "&current=temperature_2m,weather_code"
+            + "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
+    var x = new XMLHttpRequest();
+    x.open("GET", url, true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      var d = null;
+      try { d = JSON.parse(x.responseText); } catch (e) { return; }
+      var cur = d.current || {}, day = d.daily || {};
+      var t = Math.round(cur.temperature_2m);
+      var cond = WMO[cur.weather_code] || "多云";
+      var lo = Math.round(day.temperature_2m_min[0]), hi = Math.round(day.temperature_2m_max[0]);
+      var w = document.getElementsByClassName("wx")[0];
+      var c = document.getElementsByClassName("wear")[0];
+      if (w) w.innerHTML = "杭州 · " + cond + " " + t + "° · 今日 " + lo + "–" + hi + "°";
+      if (c) c.innerHTML = wearFor(t, cond);
+    };
+    x.send(null);
+  }
+
+  function refreshDog() {
+    var x = new XMLHttpRequest();
+    x.open("GET", "data/dogs.json", true);
+    x.onreadystatechange = function () {
+      if (x.readyState !== 4 || x.status !== 200) return;
+      var d = null;
+      try { d = JSON.parse(x.responseText); } catch (e) { return; }
+      var dogs = d.dogs || [];
+      if (!dogs.length) return;
+      var idx = bj().getUTCHours() % dogs.length;
+      var dog = dogs[idx];
+      var img = document.getElementsByClassName("dogwrap")[0].getElementsByTagName("img")[0];
+      if (img) img.src = "assets/dogs/" + dog.file;
+      var cap = document.getElementsByClassName("dogcap")[0];
+      if (cap) cap.innerHTML = dog.label + " / " + dog.en;
+      window.DOG_LINES = dog.lines || [];
+    };
+    x.send(null);
+  }
+
+  refreshDate();
+  refreshWeather();
+  refreshDog();
+  setInterval(refreshDate, 60000);
+  setInterval(refreshWeather, 600000);
+  setInterval(refreshDog, 60000);
 
   // tab 切换
   var links = document.getElementsByTagName("a");
