@@ -108,7 +108,17 @@ stamp() {
     info=$(server_time)
     now=${info% *}; wd=${info#* }
     "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$now" 2>/dev/null
-    # 状态行已随构建烙进 PNG，这里不再重写（避免两行叠在一起）
+    # 状态行：自动探测设备上的中文字体，有就用 fbink 盖掉构建时烙的那行（白底覆盖）
+    cjk=""
+    for f in CJK.ttf STHeiti.ttf Hei.ttf DroidSansFallback.ttf simsun.ttc NotoSansCJK-Regular.ttc; do
+        [ -f "$FDIR/$f" ] && { cjk="$FDIR/$f"; break; }
+    done
+    if [ -z "$cjk" ] && [ -d "$FDIR" ]; then
+        cjk=$(ls "$FDIR" 2>/dev/null | grep -iE "cjk|hei|song|kai|han|noto" | head -1)
+        [ -n "$cjk" ] && cjk="$FDIR/$cjk"
+    fi
+    log "cjk=$cjk"
+    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=236,left=576" "$(status_text "$now" "$wd")" 2>/dev/null
     return 0
 }
 
