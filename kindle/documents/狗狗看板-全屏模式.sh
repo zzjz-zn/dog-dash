@@ -110,11 +110,11 @@ stamp() {
     "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$now" 2>/dev/null
     # 状态行：自动探测设备上的中文字体，有就用 fbink 盖掉构建时烙的那行（白底覆盖）
     cjk=""
-    for f in CJK.ttf STHeiti.ttf Hei.ttf DroidSansFallback.ttf simsun.ttc NotoSansCJK-Regular.ttc; do
+    for f in STHeitiMedium.ttf STHeitiBold.ttf STSongMedium.ttf STSongBold.ttf STHeitiTC.ttf STSongTC.ttf CJK.ttf Hei.ttf DroidSansFallback.ttf; do
         [ -f "$FDIR/$f" ] && { cjk="$FDIR/$f"; break; }
     done
     if [ -z "$cjk" ] && [ -d "$FDIR" ]; then
-        cjk=$(ls "$FDIR" 2>/dev/null | grep -iE "cjk|hei|song|kai|han|noto" | head -1)
+        cjk=$(ls "$FDIR" 2>/dev/null | grep -iE "stheit|stsong|cjk|hei|song" | head -1)
         [ -n "$cjk" ] && cjk="$FDIR/$cjk"
     fi
     log "cjk=$cjk"
