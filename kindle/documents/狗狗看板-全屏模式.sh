@@ -108,11 +108,7 @@ stamp() {
     info=$(server_time)
     now=${info% *}; wd=${info#* }
     "$FBINK" -q -t "regular=$CLOCK_FONT,px=150,top=86,left=560" "$now" 2>/dev/null
-    cjk=""
-    for f in CJK.ttf STHeiti.ttf Hei.ttf DroidSansFallback.ttf simsun.ttc; do
-        [ -f "$FDIR/$f" ] && { cjk="$FDIR/$f"; break; }
-    done
-    [ -n "$cjk" ] && "$FBINK" -q -t "regular=$cjk,px=22,top=258,left=580" "$(status_text "$now" "$wd")" 2>/dev/null
+    # 状态行已随构建烙进 PNG，这里不再重写（避免两行叠在一起）
     return 0
 }
 
